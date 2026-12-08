@@ -19,9 +19,11 @@ export default function MyAppointmentsPage() {
   useEffect(() => {
     let active = true;
 
-    async function loadAppointments() {
-      setLoading(true);
-      setError('');
+    async function loadAppointments(silent = false) {
+      if (!silent) {
+        setLoading(true);
+        setError('');
+      }
       try {
         const res = await fetch(`${API_URL}/appointments/my`, {
           headers: {
@@ -44,19 +46,24 @@ export default function MyAppointmentsPage() {
           setAppointments(json.data || []);
         }
       } catch {
-        if (active) {
+        if (active && !silent) {
           setError('Unable to load your appointments. Please try again.');
         }
       } finally {
-        if (active) {
+        if (active && !silent) {
           setLoading(false);
         }
       }
     }
 
-    loadAppointments();
+    loadAppointments(false);
+    const intervalId = setInterval(() => {
+      loadAppointments(true);
+    }, 10000);
+
     return () => {
       active = false;
+      clearInterval(intervalId);
     };
   }, [token, logout, navigate]);
 
@@ -104,7 +111,7 @@ export default function MyAppointmentsPage() {
         <div>
           <h2 className="page-title">My Appointments</h2>
           <p className="page-subtitle">
-            Showing {filteredAppointments.length} of {appointments.length} total bookings
+            Showing {filteredAppointments.length} of {appointments.length} total bookings · Auto-refreshes every 10s
           </p>
         </div>
         <Link to="/book" className="btn btn-primary" style={{ textDecoration: 'none' }}>
