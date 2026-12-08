@@ -46,7 +46,7 @@ router.patch('/:id', authGuard, authorize('doctor'), async (req, res, next) => {
     }
 
     doctor.isAvailable =
-      typeof req.body.isAvailable === 'boolean'
+      typeof req.body?.isAvailable === 'boolean'
         ? req.body.isAvailable
         : !doctor.isAvailable;
 

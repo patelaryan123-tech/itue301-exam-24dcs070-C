@@ -184,7 +184,7 @@ router.patch('/:id/status', authGuard, authorize('doctor'), async (req, res, nex
       });
     }
 
-    if (req.body.status && req.body.status !== expectedNextStatus) {
+    if (req.body?.status && req.body.status !== expectedNextStatus) {
       return res.status(400).json({
         success: false,
         message: `Invalid status transition: '${appointment.status}' can only move to '${expectedNextStatus}'`,
