@@ -94,23 +94,30 @@ export default function BookAppointmentPage() {
   };
 
   return (
-    <div className="container" style={{ maxWidth: '540px' }}>
+    <div className="container" style={{ maxWidth: '580px' }}>
       <div className="card">
-        <h2 style={{ marginBottom: '1rem' }}>Book an Appointment</h2>
+        <div style={{ marginBottom: '1.25rem' }}>
+          <h2 className="page-title" style={{ fontSize: '1.45rem' }}>
+            Book an Appointment
+          </h2>
+          <p className="page-subtitle">
+            Select a specialist, preferred date, and 30-minute morning slot.
+          </p>
+        </div>
 
         {error && <div className="alert alert-error">{error}</div>}
         {bookedNo && (
           <div className="alert alert-success">
-            Appointment booked! Your Appointment No: <strong>{bookedNo}</strong>
+            Appointment confirmed! Reference No: <strong>{bookedNo}</strong>
           </div>
         )}
 
         {loadingDoctors ? (
-          <p>Loading doctors...</p>
+          <p style={{ color: '#64748b' }}>Loading available specialists...</p>
         ) : (
           <form onSubmit={handleSubmit}>
             <div className="form-group">
-              <label htmlFor="doctor">Doctor</label>
+              <label htmlFor="doctor">Select Doctor</label>
               <select
                 id="doctor"
                 value={doctorId}
@@ -127,7 +134,7 @@ export default function BookAppointmentPage() {
             </div>
 
             <div className="form-group">
-              <label htmlFor="date">Date</label>
+              <label htmlFor="date">Appointment Date</label>
               <input
                 id="date"
                 type="date"
@@ -139,53 +146,59 @@ export default function BookAppointmentPage() {
             </div>
 
             <div className="form-group">
-              <label htmlFor="timeSlot">Time Slot</label>
-              <select
-                id="timeSlot"
-                value={timeSlot}
-                onChange={(e) => setTimeSlot(e.target.value)}
-                required
-              >
+              <label>Time Slot</label>
+              <div className="slot-grid">
                 {TIME_SLOTS.map((slot) => (
-                  <option key={slot} value={slot}>
+                  <button
+                    key={slot}
+                    type="button"
+                    className={`slot-pill ${timeSlot === slot ? 'selected' : ''}`}
+                    onClick={() => setTimeSlot(slot)}
+                  >
                     {slot}
-                  </option>
+                  </button>
                 ))}
-              </select>
+              </div>
             </div>
 
             <div className="form-group">
-              <label htmlFor="visitType">Visit Type</label>
-              <select
-                id="visitType"
-                value={visitType}
-                onChange={(e) => setVisitType(e.target.value)}
-                required
-              >
-                <option value="in-person">In-Person (100%)</option>
-                <option value="video">Video Consultation (80%)</option>
-              </select>
+              <label>Visit Type</label>
+              <div className="visit-type-grid">
+                <button
+                  type="button"
+                  className={`visit-option ${visitType === 'in-person' ? 'selected' : ''}`}
+                  onClick={() => setVisitType('in-person')}
+                >
+                  <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>In-Person Visit</div>
+                  <div style={{ fontSize: '0.8rem', color: '#64748b' }}>Standard clinic fee</div>
+                </button>
+                <button
+                  type="button"
+                  className={`visit-option ${visitType === 'video' ? 'selected' : ''}`}
+                  onClick={() => setVisitType('video')}
+                >
+                  <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>Video Consultation</div>
+                  <div style={{ fontSize: '0.8rem', color: '#0d9488', fontWeight: 600 }}>
+                    20% discount applied
+                  </div>
+                </button>
+              </div>
             </div>
 
-            <div
-              style={{
-                padding: '0.8rem 1rem',
-                background: '#f1f5f9',
-                borderRadius: '6px',
-                marginBottom: '1rem',
-                fontWeight: 700,
-              }}
-            >
-              Payable fee: ₹{payableFee}
+            <div className="fee-banner">
+              <span>Payable fee: ₹{payableFee}</span>
+              <span style={{ fontSize: '0.82rem', fontWeight: 500, color: '#0369a1' }}>
+                {visitType === 'video' ? '80% Video Rate' : '100% Clinic Rate'}
+              </span>
             </div>
 
             <button
               type="submit"
               className="btn btn-primary"
               disabled={submitting || !doctorId}
-              style={{ width: '100%' }}
+              style={{ width: '100%', padding: '0.75rem' }}
             >
-              {submitting ? 'Booking...' : 'Confirm Booking'}
+              {submitting ? 'Confirming...' : 'Confirm Booking'}
             </button>
           </form>
         )}

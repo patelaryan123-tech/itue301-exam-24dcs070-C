@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import AppointmentCard from '../components/AppointmentCard';
 import { useAuth } from '../context/AuthContext';
 
@@ -100,13 +100,21 @@ export default function MyAppointmentsPage() {
 
   return (
     <div className="container">
-      <h2>My Appointments</h2>
+      <div className="page-header">
+        <div>
+          <h2 className="page-title">My Appointments</h2>
+          <p className="page-subtitle">
+            Showing {filteredAppointments.length} of {appointments.length} total bookings
+          </p>
+        </div>
+        <Link to="/book" className="btn btn-primary" style={{ textDecoration: 'none' }}>
+          + Book New Appointment
+        </Link>
+      </div>
 
       <div className="filters-bar">
         <div>
-          <label htmlFor="statusFilter" style={{ marginRight: '0.5rem', fontWeight: 600 }}>
-            Status:
-          </label>
+          <label htmlFor="statusFilter">Status:</label>
           <select
             id="statusFilter"
             value={statusFilter}
@@ -122,9 +130,7 @@ export default function MyAppointmentsPage() {
         </div>
 
         <div>
-          <label htmlFor="typeFilter" style={{ marginRight: '0.5rem', fontWeight: 600 }}>
-            Visit Type:
-          </label>
+          <label htmlFor="typeFilter">Visit Type:</label>
           <select
             id="typeFilter"
             value={typeFilter}
@@ -137,10 +143,12 @@ export default function MyAppointmentsPage() {
         </div>
       </div>
 
-      {loading && <p>Loading your appointments...</p>}
+      {loading && <div className="card">Loading your appointments...</div>}
       {!loading && error && <div className="alert alert-error">{error}</div>}
       {!loading && !error && filteredAppointments.length === 0 && (
-        <p>No appointments found.</p>
+        <div className="card" style={{ textAlign: 'center', color: '#64748b' }}>
+          No appointments match your selected filters.
+        </div>
       )}
 
       <div className="appointments-grid">

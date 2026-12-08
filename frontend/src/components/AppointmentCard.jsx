@@ -29,40 +29,40 @@ export default function AppointmentCard({
 
   return (
     <div className="appointment-card">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <strong>#{appointmentNo}</strong>
+      <div className="appt-header">
+        <span className="appt-no">#{appointmentNo}</span>
         <span className="badge" style={{ backgroundColor: badgeColor }}>
           {status}
         </span>
       </div>
 
-      <div>
-        <strong>Doctor:</strong> {doctorName}
+      <div style={{ fontSize: '1.05rem', fontWeight: 700, color: '#0f172a' }}>
+        {doctorName}
       </div>
 
-      <div>
-        <strong>Date:</strong> {formatDateDDMMYYYY(date)} | <strong>Slot:</strong> {timeSlot}
+      <div className="appt-meta">
+        <div>
+          <strong>Date:</strong> {formatDateDDMMYYYY(date)} &nbsp;·&nbsp; <strong>Slot:</strong>{' '}
+          {timeSlot}
+        </div>
+        <div>
+          <strong>Visit:</strong> {visitType}
+          {visitType === 'video' && <span className="video-tag">VIDEO</span>}
+        </div>
       </div>
 
-      <div>
-        <strong>Visit Type:</strong> {visitType}
-        {visitType === 'video' && <span className="video-tag">VIDEO</span>}
+      <div className="appt-footer">
+        <div style={{ fontWeight: 700, fontSize: '1rem', color: '#0369a1' }}>₹{fee}</div>
+        {status === 'booked' && (
+          <button
+            type="button"
+            className="btn btn-danger"
+            onClick={() => onCancel(appointmentNo)}
+          >
+            Cancel
+          </button>
+        )}
       </div>
-
-      <div>
-        <strong>Fee:</strong> ₹{fee}
-      </div>
-
-      {status === 'booked' && (
-        <button
-          type="button"
-          className="btn btn-danger"
-          style={{ marginTop: '0.5rem', alignSelf: 'flex-start' }}
-          onClick={() => onCancel(appointmentNo)}
-        >
-          Cancel
-        </button>
-      )}
     </div>
   );
 }

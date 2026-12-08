@@ -1,9 +1,10 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 export default function NavBar() {
   const { token, role, user, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const handleLogout = () => {
     logout();
@@ -13,18 +14,38 @@ export default function NavBar() {
   return (
     <nav className="navbar">
       <Link to="/" className="navbar-brand">
+        <span className="brand-dot" />
         MediSlot
       </Link>
       <div className="navbar-links">
         {!token ? (
-          <Link to="/">Login</Link>
+          <Link to="/" className={`nav-link ${location.pathname === '/' ? 'active' : ''}`}>
+            Login
+          </Link>
         ) : (
           <>
-            <Link to="/book">Book Appointment</Link>
-            <Link to="/my-appointments">My Appointments</Link>
-            {role === 'doctor' && <Link to="/doctor">Doctor Panel</Link>}
-            <span style={{ color: '#94a3b8', fontSize: '0.85rem' }}>
-              {user?.name} ({role})
+            <Link
+              to="/book"
+              className={`nav-link ${location.pathname === '/book' ? 'active' : ''}`}
+            >
+              Book Appointment
+            </Link>
+            <Link
+              to="/my-appointments"
+              className={`nav-link ${location.pathname === '/my-appointments' ? 'active' : ''}`}
+            >
+              My Appointments
+            </Link>
+            {role === 'doctor' && (
+              <Link
+                to="/doctor"
+                className={`nav-link ${location.pathname === '/doctor' ? 'active' : ''}`}
+              >
+                Doctor Panel
+              </Link>
+            )}
+            <span className="user-pill">
+              {user?.name} · {role}
             </span>
             <button type="button" className="btn btn-secondary" onClick={handleLogout}>
               Logout
