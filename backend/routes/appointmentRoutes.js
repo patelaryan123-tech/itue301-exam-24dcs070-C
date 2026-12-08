@@ -88,6 +88,24 @@ router.post(
   }
 );
 
+// GET /api/v1/appointments (Doctor - list all appointments for Doctor Panel)
+router.get('/', authGuard, authorize('doctor'), async (req, res, next) => {
+  try {
+    const appointments = await Appointment.find()
+      .sort({ date: -1, createdAt: -1 })
+      .populate('patientId', 'name phone email')
+      .populate('doctorId', 'name specialization');
+
+    res.status(200).json({
+      success: true,
+      count: appointments.length,
+      data: appointments,
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
 // GET /api/v1/appointments/my (Patient)
 router.get('/my', authGuard, authorize('patient'), async (req, res, next) => {
   try {
